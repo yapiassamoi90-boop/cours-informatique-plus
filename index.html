@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réactiv'App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <header>
+            <div class="header-top">
+                <h1 id="header-title">Réactiv'App</h1>
+                <button id="btn-retour-menu" class="btn-retour" onclick="retournerAuMenu()" style="display: none;">⬅️ Menu</button>
+            </div>
+            <p id="header-subtitle">Apprendre - Comprendre - Valider</p>
+        </header>
+
+        <section id="view-menu" class="padding-30">
+            <h2>Choisissez votre niveau :</h2>
+            <p class="desc-menu">Vous devez valider chaque niveau pour débloquer le suivant.</p>
+            <div class="menu-grid">
+                
+                <button id="btn-lvl-debutant" class="btn-menu" onclick="choisirNiveau('Débutant')">
+                    <span class="icon">🌱</span>
+                    <div class="text">
+                        <strong>Débutant</strong>
+                        <span>Les bases (Bac+1)</span>
+                    </div>
+                </button>
+                
+                <button id="btn-lvl-intermediaire" class="btn-menu" onclick="choisirNiveau('Intermédiaire')">
+                    <span class="icon">🚀</span>
+                    <div class="text">
+                        <strong>Intermédiaire</strong>
+                        <span>Le cœur du métier (Bac+2) <span class="lock-status">🔒</span></span>
+                    </div>
+                </button>
+                
+                <button id="btn-lvl-avance" class="btn-menu" onclick="choisirNiveau('Avancé')">
+                    <span class="icon">🏆</span>
+                    <div class="text">
+                        <strong>Avancé</strong>
+                        <span>L'expertise (Bac+3) <span class="lock-status">🔒</span></span>
+                    </div>
+                </button>
+                
+            </div>
+        </section>
+
+        <section id="view-cours" class="padding-30" style="display: none;">
+            <h2 id="matiere-cours">📚 Matière</h2>
+            <div class="content-cours">
+                <h3>💡 Rappel théorique</h3>
+                <p id="texte-cours"></p>
+            </div>
+
+            <button class="btn-secondaire" onclick="afficherVulgarisation()">
+                ✨ Je n'ai pas bien compris, simplifier l'explication
+            </button>
+
+            <div id="bloc-vulgarisation" class="content-cours vulgarise" style="display: none;">
+                <h3>🌱 En clair...</h3>
+                <p id="texte-cours-simple"></p>
+            </div>
+
+            <div class="zone-interaction">
+                <h3>❓ Une question sur ce cours ?</h3>
+                <div class="input-group">
+                    <input type="text" id="input-question" placeholder="Ex: Pourquoi commence-t-on à 0 ?">
+                    <button onclick="poserQuestion()">Poser la question</button>
+                </div>
+                <div id="reponse-prof" class="reponse-prof" style="display: none;"></div>
+            </div>
+
+            <button class="btn-principal" onclick="lancerQuiz()">Je maîtrise le cours, passer au quiz 🚀</button>
+        </section>
+
+        <section id="view-quiz" class="padding-30" style="display: none;">
+            <h2 id="matiere-quiz">✏️ Validation</h2>
+            <div class="question-bloc">
+                <p class="question" id="texte-question"></p>
+                <div id="zone-options" class="options-container"></div>
+            </div>
+            <div id="correction-quiz" class="correction-box" style="display: none;"></div>
+            <button id="btn-suivant" class="btn-principal" onclick="etapeSuivante()" style="display: none;">Continuer ➡️</button>
+        </section>
+
+        <section id="view-fin" class="padding-30 text-center" style="display: none;">
+            <span class="icon-large">🎉</span>
+            <h2 id="titre-fin">Félicitations !</h2>
+            <p id="texte-fin">Tu as terminé ce module avec succès.</p>
+            <button class="btn-principal" onclick="retournerAuMenu()">Retourner au Menu</button>
+        </section>
+    </main>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log("Service Worker actif pour le hors-ligne !", reg.scope))
+                .catch(err => console.error("Erreur d'enregistrement du SW :", err));
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

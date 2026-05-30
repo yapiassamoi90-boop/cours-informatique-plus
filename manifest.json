@@ -1,0 +1,21 @@
+﻿{
+  "name": "Réactiv'App - Cours et Exercices",
+  "short_name": "Réactiv'App",
+  "description": "Appplication interactive de réactivation des concepts informatiques.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
